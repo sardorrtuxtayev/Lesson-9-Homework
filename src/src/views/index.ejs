@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/index.css">
+</head>
+<body>
+<h2>Todo yaratish</h2>
+
+<form id="todoForm">
+  <input type="text" name="title" placeholder="Title" required>
+  <input type="text" name="desc" placeholder="Description" required>
+  <button type="submit">Yuborish</button>
+</form>
+
+<hr>
+
+<h3>Todo'lar</h3>
+
+<div id="todosList">
+  <% todos.forEach(todo => { %>
+    <div id="todo-<%= todo.id %>">
+      <p>
+        <b>ID:</b> <%= todo.id %> <br>
+        <b>Todo:</b> <%= todo.title %> <br>
+        <b>Description:</b> <%= todo.desc %>
+      </p>
+      <hr>
+    </div>
+  <% }) %>
+</div>
+
+<script>
+const form = document.getElementById('todoForm');
+const todosList = document.getElementById('todosList');
+
+form.addEventListener('submit', async (e) => {
+
+
+
+  const title = form.title.value;
+  const desc = form.desc.value;
+
+  const res = await fetch('/add', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ title, desc })
+  });
+
+
+  
+
+
+
+
+  if (res.ok) {
+    const newTodo = await res.json();
+
+
+
+    todosList.innerHTML += `
+      <div id="todo-${newTodo.id}">
+        <p>
+          <b>ID:</b> ${newTodo.id} <br>
+          <b>Todo:</b> ${newTodo.title} <br>
+          <b>Description:</b> ${newTodo.desc}
+        </p>
+        <hr>
+      </div>
+    `; }
+  
+});
+</script>
+    
+</body>
+</html>
